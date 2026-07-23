@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F9F5FF;
+  --foreground: #203F68;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-hekma-pink: #ED248F;
+  --color-hekma-purple: #7948A5;
+  --color-hekma-navy: #203F68;
+  --color-hekma-bg: #F9F5FF;
+  --font-sans: var(--font-albert-sans), Arial, sans-serif;
+  --font-mono: var(--font-fragment-mono), monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+.reveal-mask {
+  mask-image: radial-gradient(
+    circle var(--reveal-radius, 0px) at var(--reveal-x, -999px) var(--reveal-y, -999px),
+    black 60%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--reveal-radius, 0px) at var(--reveal-x, -999px) var(--reveal-y, -999px),
+    black 60%,
+    transparent 100%
+  );
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ED248F 0%, #7948A5 50%, #203F68 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-bg-r {
+  background: linear-gradient(to right, #ED248F, #7948A5, #203F68);
+}
+
+@keyframes fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-scale {
+  animation: fade-scale 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.animate-fade-down {
+  animation: fade-down 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-scale,
+  .animate-fade-up,
+  .animate-fade-down {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.tech-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(237, 36, 143, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 36, 143, 0.03) 1px, transparent 1px);
+}
+
