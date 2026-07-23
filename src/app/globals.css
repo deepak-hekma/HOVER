@@ -23,16 +23,8 @@ body {
 }
 
 .reveal-mask {
-  mask-image: radial-gradient(
-    circle var(--reveal-radius, 0px) at var(--reveal-x, -999px) var(--reveal-y, -999px),
-    black 60%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    circle var(--reveal-radius, 0px) at var(--reveal-x, -999px) var(--reveal-y, -999px),
-    black 60%,
-    transparent 100%
-  );
+  mask-image: radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y), black 88%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y), black 88%, transparent 100%);
   mask-repeat: no-repeat;
   -webkit-mask-repeat: no-repeat;
 }

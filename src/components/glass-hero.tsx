@@ -109,7 +109,7 @@ export default function GlassHero() {
       {/* 1. Base Portrait Layer */}
       <div className="absolute inset-0 z-10 select-none pointer-events-none aria-hidden" aria-hidden="true">
         <div
-          className="hidden md:block absolute inset-0 bg-center bg-no-repeat bg-cover animate-fade-scale"
+          className="hidden md:block absolute inset-0 bg-cover bg-[position:right_center] animate-fade-scale"
           style={{
             backgroundImage: `url('/images/Base_image_desktop.png')`,
           }}
@@ -125,7 +125,7 @@ export default function GlassHero() {
       {/* 2. Reveal Portrait Layer (masked) */}
       <div className="absolute inset-0 z-20 select-none pointer-events-none reveal-mask aria-hidden" aria-hidden="true">
         <div
-          className="hidden md:block absolute inset-0 bg-center bg-no-repeat bg-cover"
+          className="hidden md:block absolute inset-0 bg-cover bg-[position:right_center]"
           style={{
             backgroundImage: `url('/images/Reveal_image_desktop.png')`,
           }}
@@ -138,6 +138,12 @@ export default function GlassHero() {
         />
       </div>
 
+      {/* 2.5. Smooth Left Gradient Fade Overlay */}
+      <div
+        className="absolute inset-0 z-25 pointer-events-none select-none bg-gradient-to-r from-hekma-bg via-hekma-bg/80 to-transparent w-full md:w-[55%]"
+        aria-hidden="true"
+      />
+
       {/* 3. Technical Grid Overlay */}
       <div className="absolute inset-0 z-30 select-none pointer-events-none aria-hidden" aria-hidden="true">
         {/* Subtle grid pattern overlay */}
@@ -146,14 +152,7 @@ export default function GlassHero() {
 
       {/* 5. Navigation Bar */}
       <header className="relative z-50 w-full animate-fade-down">
-        <nav
-          className="flex items-center justify-between"
-          style={{
-            paddingTop: "max(2.5rem, env(safe-area-inset-top))",
-            paddingLeft: "max(5.6vw, 2rem)",
-            paddingRight: "max(5.6vw, 2rem)",
-          }}
-        >
+        <nav className="w-full px-6 sm:px-10 lg:px-16 py-4 sm:py-6 flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex items-center select-none" tabIndex={0} aria-label="HEKMA Home">
             <HekmaLogo className="text-hekma-navy hover:text-hekma-pink transition-colors h-11 md:h-13 w-auto cursor-pointer" />
@@ -223,7 +222,7 @@ export default function GlassHero() {
       </header>
 
       {/* 4. Headline and Copy */}
-      <section className="relative z-40 w-full flex-1 flex flex-col justify-center px-[max(5.6vw,2rem)] py-12 md:py-0">
+      <section className="relative z-40 w-full px-6 sm:px-10 lg:px-16 flex-1 flex flex-col justify-center py-12 md:py-0">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-4 items-center w-full">
           
           {/* Left panel text/copy */}
@@ -283,7 +282,7 @@ export default function GlassHero() {
       </section>
 
       {/* Compliance / Certification Badges Footer */}
-      <footer className="relative z-40 w-full px-[max(5.6vw,2rem)] pb-8 pt-4 animate-fade-up [animation-delay:900ms]">
+      <footer className="relative z-40 w-full px-6 sm:px-10 lg:px-16 pb-8 pt-4 animate-fade-up [animation-delay:900ms]">
         <div className="border-t border-hekma-navy/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
             <span className="text-[10px] font-mono tracking-wider text-hekma-navy/40 uppercase">

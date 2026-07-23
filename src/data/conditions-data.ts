@@ -90,7 +90,7 @@ export const CATEGORIES: CategoryData[] = [
     regions: ["US", "UAE"],
     description: "Cancers of every type and stage, from common tumours to rare malignancies, and the research racing to treat them.",
     totalActiveTrials: 246,
-    hotspot: { x: 50, y: 46, label: "Chest & Pelvic Region" },
+    hotspot: { x: 50, y: 38, label: "Chest & Pelvic Region" },
     pags: [
       {
         name: "Susan G. Komen",
@@ -123,7 +123,7 @@ export const CATEGORIES: CategoryData[] = [
     regions: ["US", "UAE"],
     description: "Conditions of the brain, spine, and nervous system, including epilepsy, MS, Parkinson's, and Alzheimer's disease.",
     totalActiveTrials: 116,
-    hotspot: { x: 50, y: 15, label: "Cranial & Brain Structure" },
+    hotspot: { x: 50, y: 11, label: "Cranial & Brain Structure" },
     pags: [
       {
         name: "Epilepsy Foundation",
@@ -161,7 +161,7 @@ export const CATEGORIES: CategoryData[] = [
     regions: ["US"],
     description: "Conditions where the immune system mistakenly attacks healthy tissue, including lupus and rheumatoid arthritis.",
     totalActiveTrials: 84,
-    hotspot: { x: 50, y: 55, label: "Lymphatic & Immune Nodes" },
+    hotspot: { x: 48, y: 48, label: "Lymphatic & Immune System" },
     pags: [
       {
         name: "Autoimmune Association",
@@ -189,7 +189,7 @@ export const CATEGORIES: CategoryData[] = [
     regions: ["US", "UAE"],
     description: "Heart, blood vessel, and metabolic conditions including heart failure, CAD, and type 2 diabetes.",
     totalActiveTrials: 142,
-    hotspot: { x: 54, y: 38, label: "Cardiac & Vascular Pathways" },
+    hotspot: { x: 52, y: 32, label: "Cardiac & Vascular Pathways" },
     pags: [
       {
         name: "American Heart Association",
@@ -217,7 +217,7 @@ export const CATEGORIES: CategoryData[] = [
     regions: ["US"],
     description: "Genetic disorders affecting fewer than 200,000 people, where targeted research and gene therapy offer new hope.",
     totalActiveTrials: 68,
-    hotspot: { x: 48, y: 65, label: "Cellular & DNA Markers" },
+    hotspot: { x: 50, y: 62, label: "Skeletal & Genetic Framework" },
     pags: [
       {
         name: "NORD (National Organization for Rare Disorders)",
@@ -245,7 +245,7 @@ export const CATEGORIES: CategoryData[] = [
     regions: ["US", "UAE"],
     description: "Lung and airway conditions including asthma, COPD, pulmonary fibrosis, and cystic fibrosis.",
     totalActiveTrials: 95,
-    hotspot: { x: 50, y: 35, label: "Pulmonary & Bronchial Tract" },
+    hotspot: { x: 50, y: 30, label: "Pulmonary & Bronchial Tract" },
     pags: [
       {
         name: "American Lung Association",
@@ -273,7 +273,7 @@ export const CATEGORIES: CategoryData[] = [
     regions: ["US", "UAE"],
     description: "Psychiatric and mood disorders including treatment-resistant depression, anxiety, and PTSD.",
     totalActiveTrials: 52,
-    hotspot: { x: 50, y: 12, label: "Neuropsychiatric Neural Network" },
+    hotspot: { x: 50, y: 15, label: "Neuropsychiatric Neural Network" },
     pags: [
       {
         name: "NAMI (National Alliance on Mental Illness)",
