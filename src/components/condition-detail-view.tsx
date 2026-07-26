@@ -42,17 +42,16 @@ export default function ConditionDetailView({
         </div>
       </div>
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#0A1628] via-[#11233F] to-[#0D1C33] text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden mt-2">
-        <div className="absolute inset-0 tech-grid opacity-20 pointer-events-none" />
+      {/* Hero Section (Matching Light Glass Style) */}
+      <section className="bg-white/92 backdrop-blur-md rounded-3xl p-8 sm:p-10 shadow-xl border border-white/80 text-hekma-navy relative overflow-hidden mb-6">
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <span className="inline-block bg-white/10 backdrop-blur-md px-3.5 py-1 rounded-full text-xs font-semibold text-pink-300 mb-4 border border-white/15">
+          <span className="inline-block bg-hekma-pink/10 px-3.5 py-1 rounded-full text-xs font-semibold text-hekma-pink mb-4 border border-hekma-pink/20">
             Trusted Clinical Trial Matching
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight text-hekma-navy">
             Take control of {condition.name} with the right support
           </h1>
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
+          <p className="text-sm sm:text-base text-hekma-navy/70 max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
             Discover personalized clinical trial options designed to support your journey, safely, confidentially, and at no cost.
           </p>
 
@@ -63,13 +62,13 @@ export default function ConditionDetailView({
             See if I'm Eligible
           </button>
 
-          <div className="text-xs text-slate-400 font-mono flex items-center justify-center space-x-2">
+          <div className="text-xs text-hekma-navy/60 font-mono flex items-center justify-center space-x-2">
             <span>Takes less than 2 minutes</span>
             <span>•</span>
             <span>100% confidential</span>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-center space-x-6 text-xs text-slate-300 font-medium">
+          <div className="mt-8 pt-6 border-t border-hekma-navy/10 flex items-center justify-center space-x-6 text-xs text-hekma-navy/70 font-medium">
             <span className="flex items-center gap-1.5">✓ Secure</span>
             <span className="flex items-center gap-1.5">✓ Private</span>
             <span className="flex items-center gap-1.5">✓ No cost participation</span>

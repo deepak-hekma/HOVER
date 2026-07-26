@@ -151,42 +151,18 @@ export default function BodySkeletonReveal({
         }}
       />
 
-      {/* 5. Interactive Body Hotspots */}
+      {/* 5. Interactive Body Hotspot Click/Hover Targets */}
       <div className="absolute inset-0 z-40">
         {CATEGORIES.map((cat) => {
-          const isSelected = activeCategory === cat.id;
           return (
             <button
               key={cat.id}
               onClick={() => onOpenCategory(cat)}
               onMouseEnter={() => onSelectCategory(cat.id)}
-              className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus:outline-hidden"
+              className="absolute -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full cursor-pointer focus:outline-hidden"
               style={{ left: `${cat.hotspot.x}%`, top: `${cat.hotspot.y}%` }}
-              aria-label={`Target ${cat.name}`}
-            >
-              {/* Pulse Ring */}
-              <span
-                className={`absolute inset-0 rounded-full animate-ping opacity-75 ${
-                  isSelected ? "bg-hekma-pink" : "bg-cyan-400"
-                }`}
-                style={{ width: "24px", height: "24px", margin: "-4px" }}
-              />
-              {/* Hotspot Dot */}
-              <span
-                className={`relative flex items-center justify-center w-5 h-5 rounded-full border-2 transition-all duration-300 ${
-                  isSelected
-                    ? "bg-hekma-pink border-white shadow-[0_0_15px_#ED248F] scale-125"
-                    : "bg-cyan-500/80 border-white/80 group-hover:scale-125 group-hover:bg-hekma-pink"
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              </span>
-
-              {/* Tooltip Tag */}
-              <span className="absolute left-1/2 -translate-x-1/2 top-7 whitespace-nowrap bg-black/85 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none shadow-lg">
-                {cat.name} &rarr;
-              </span>
-            </button>
+              aria-label={`Inspect ${cat.name}`}
+            />
           );
         })}
       </div>

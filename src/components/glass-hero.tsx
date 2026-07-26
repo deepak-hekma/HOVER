@@ -96,9 +96,8 @@ export default function GlassHero() {
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`relative w-full min-h-screen overflow-hidden select-none bg-hekma-bg flex flex-col justify-between touch-none ${
-        mounted ? "opacity-100" : "opacity-0"
-      } transition-opacity duration-500`}
+      className={`relative w-full min-h-screen overflow-hidden select-none bg-hekma-bg flex flex-col justify-between touch-none ${mounted ? "opacity-100" : "opacity-0"
+        } transition-opacity duration-500`}
       style={{
         // Define fallback variables
         ["--reveal-x" as any]: "-999px",
@@ -224,7 +223,7 @@ export default function GlassHero() {
       {/* 4. Headline and Copy */}
       <section className="relative z-40 w-full px-6 sm:px-10 lg:px-16 flex-1 flex flex-col justify-center py-12 md:py-0">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-4 items-center w-full">
-          
+
           {/* Left panel text/copy */}
           <div className="md:col-span-8 flex flex-col items-start text-left max-w-2xl">
             {/* Tagline Badge */}
