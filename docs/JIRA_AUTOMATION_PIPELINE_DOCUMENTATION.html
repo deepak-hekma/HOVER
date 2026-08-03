@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>JIRA_AUTOMATION_PIPELINE_DOCUMENTATION</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1
+id="end-to-end-documentation-git-push-ai-analysis-jira-sprint-bug-automation-0-budget">End-to-End
+Documentation: Git Push → AI Analysis → Jira Sprint Bug Automation ($0
+Budget)</h1>
+<h2 id="executive-summary-goals">1. Executive Summary &amp; Goals</h2>
+<p>This system provides a <strong>100% Zero-Cost, Production-Grade
+Automated Test, Build Review, and Bug Reporting Pipeline</strong>.
+Whenever a developer pushes code to the <code>develop</code> branch of a
+Web or Mobile application, GitHub Actions executes automated linting and
+build checks.</p>
+<ul>
+<li><strong>On Build Failure</strong>: The pipeline extracts error logs,
+sends them to <strong>Google Gemini AI ($0 Free Tier)</strong> for
+root-cause diagnosis and code fix suggestions, creates/updates a
+<strong>Jira Bug Ticket</strong> in your <strong>Active Sprint</strong>,
+and assigns it directly to the developer who committed the code.</li>
+<li><strong>On Build Success</strong>: The pipeline automatically
+searches Jira for previous build failure tickets and <strong>transitions
+them to <code>Done</code></strong> (Auto-Resolution).</li>
+</ul>
+<hr />
+<h2 id="system-architecture">2. System Architecture</h2>
+<pre class="mermaid"><code>flowchart TD
+    A[&quot;Developer Pushes to &#39;develop&#39;&quot;] --&gt; B[&quot;GitHub Actions Runner (ubuntu-latest)&quot;]
+    B --&gt; C[&quot;Run ESLint &amp; Build Checks&quot;]
+    
+    C --&gt;|All Checks PASS| D[&quot;Check Open Failure Tickets in Jira via JQL&quot;]
+    D --&gt;|Ticket Exists| E[&quot;Auto-Resolve Ticket to &#39;Done&#39; + Add Comment&quot;]
+    D --&gt;|No Ticket| F[&quot;Pipeline Green &amp; Exit&quot;]
+
+    C --&gt;|Build / Lint FAILS| G[&quot;Extract Stack Trace &amp; Redact Secrets / ANSI Codes&quot;]
+    G --&gt; H[&quot;Request AI Root-Cause &amp; Code Fix via Gemini API&quot;]
+    H --&gt; I[&quot;Fetch Active Sprint ID via Jira Agile REST API&quot;]
+    I --&gt; J{&quot;Check Existing Open Ticket&quot;}
+    J --&gt;|Open Ticket Exists| K[&quot;Add Comment with AI Fix Suggestion&quot;]
+    J --&gt;|No Open Ticket| L[&quot;Create New Bug Ticket &amp; Assign to Active Sprint&quot;]</code></pre>
+<hr />
+<h2 id="technology-stack-zero-cost-budget">3. Technology Stack &amp;
+Zero-Cost Budget</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Platform / Tool</th>
+<th style="text-align: left;">Cost</th>
+<th style="text-align: left;">Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>CI/CD Orchestration</strong></td>
+<td style="text-align: left;">GitHub Actions</td>
+<td style="text-align: left;"><strong>$0</strong></td>
+<td style="text-align: left;">2,000 free runner minutes/month</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Issue Tracker</strong></td>
+<td style="text-align: left;">Jira Cloud (Free Plan)</td>
+<td style="text-align: left;"><strong>$0</strong></td>
+<td style="text-align: left;">Up to 10 free users + REST API v3 &amp;
+Agile API access</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AI Diagnosis</strong></td>
+<td style="text-align: left;">Google Gemini 2.5 Flash API</td>
+<td style="text-align: left;"><strong>$0</strong></td>
+<td style="text-align: left;">Free Tier (15 Requests/Min, 1M
+Tokens/Min)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Scripting Engine</strong></td>
+<td style="text-align: left;">Node.js</td>
+<td style="text-align: left;"><strong>$0</strong></td>
+<td style="text-align: left;">Pre-installed in GitHub Actions
+runner</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="key-capabilities-edge-case-protections">4. Key Capabilities
+&amp; Edge Case Protections</h2>
+<ol type="1">
+<li><strong>Smart Ticket Deduplication</strong>:
+<ul>
+<li><em>Problem</em>: Creating a new Jira ticket on every failed commit
+spams the team board with dozens of duplicate tickets.</li>
+<li><em>Solution</em>: Queries Jira via POST JQL
+(<code>/rest/api/3/search/jql</code>). If an open failure ticket exists
+for <code>develop</code>, it appends new error logs as a comment instead
+of creating duplicate issues.</li>
+</ul></li>
+<li><strong>Auto-Resolution Engine</strong>:
+<ul>
+<li><em>Problem</em>: Fixed tickets stay open in Jira indefinitely after
+a developer pushes clean code.</li>
+<li><em>Solution</em>: When <code>npm run lint</code> and
+<code>npm run build</code> pass, the script automatically transitions
+open automation tickets to <code>Done</code> with a resolution comment
+(<code>✅ Automated checks passed on commit &lt;SHA&gt;</code>).</li>
+</ul></li>
+<li><strong>Active Sprint Auto-Assignment</strong>:
+<ul>
+<li><em>Problem</em>: Newly created Jira tickets often get buried in the
+unassigned Backlog.</li>
+<li><em>Solution</em>: Uses Jira Agile REST API
+(<code>/rest/agile/1.0/sprint/{sprintId}/issue</code>) to assign created
+issues directly to your project’s <strong>Active Sprint</strong>
+(e.g. Sprint 79).</li>
+</ul></li>
+<li><strong>Sanitization &amp; Secret Redaction</strong>:
+<ul>
+<li>Strips ANSI terminal color escape sequences
+(<code>\u001b[...]</code>) so Jira API v3 accepts payloads cleanly.</li>
+<li>Redacts API keys, JWT tokens, passwords, and authorization headers
+from stack traces before building ADF JSON payloads.</li>
+</ul></li>
+<li><strong>AI Model Fallback Chain</strong>:
+<ul>
+<li>Includes automatic model resolution fallback
+(<code>gemini-2.5-flash</code> → <code>gemini-2.0-flash</code> →
+<code>gemini-1.5-flash-latest</code>) to handle model deprecation
+gracefully.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="one-time-prerequisites-setup-guide">5. One-Time Prerequisites
+&amp; Setup Guide</h2>
+<h3 id="step-1-generate-jira-api-token">Step 1: Generate Jira API
+Token</h3>
+<ol type="1">
+<li>Go to <a
+href="https://id.atlassian.com/manage-profile/security/api-tokens">id.atlassian.com/manage-profile/security/api-tokens</a>.</li>
+<li>Click <strong>Create API token</strong>, label it
+<code>GitHub-Actions-Bot</code>, and copy the token string.</li>
+</ol>
+<h3 id="step-2-generate-gemini-api-key-0">Step 2: Generate Gemini API
+Key ($0)</h3>
+<ol type="1">
+<li>Go to <a
+href="https://aistudio.google.com/app/apikey">aistudio.google.com/app/apikey</a>.</li>
+<li>Click <strong>Create API Key</strong> and copy the generated
+key.</li>
+</ol>
+<h3 id="step-3-configure-github-repository-secrets">Step 3: Configure
+GitHub Repository Secrets</h3>
+<p>Navigate to your GitHub Repo: <strong>Settings</strong> →
+<strong>Secrets and variables</strong> → <strong>Actions</strong> →
+<strong>New repository secret</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Secret Name</th>
+<th style="text-align: left;">Example Value</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>JIRA_BASE_URL</code></td>
+<td
+style="text-align: left;"><code>https://hekma-ai.atlassian.net</code></td>
+<td style="text-align: left;">Your Jira Cloud workspace URL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>JIRA_PROJECT_KEY</code></td>
+<td style="text-align: left;"><code>HK</code></td>
+<td style="text-align: left;">Your Jira Project Key (uppercase)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>JIRA_USER_EMAIL</code></td>
+<td style="text-align: left;"><code>deepak.d@hekma.ai</code></td>
+<td style="text-align: left;">Atlassian admin login email</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>JIRA_API_TOKEN</code></td>
+<td style="text-align: left;"><code>ATATT3xFfGF0...</code></td>
+<td style="text-align: left;">Atlassian API Token from Step 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GEMINI_API_KEY</code></td>
+<td style="text-align: left;"><code>AIzaSy...</code></td>
+<td style="text-align: left;">Google AI Studio API Key from Step 2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="complete-source-code-reference">6. Complete Source Code
+Reference</h2>
+<h3
+id="a.-github-actions-workflow-.githubworkflowsdevelop-test-jira.yml">A.
+GitHub Actions Workflow
+(<code>.github/workflows/develop-test-jira.yml</code>)</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Develop Branch Test &amp; Jira Automation</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> develop</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">concurrency</span><span class="kw">:</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">group</span><span class="kw">:</span><span class="at"> develop-testing-pipeline</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cancel-in-progress</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">test-lint-jira</span><span class="kw">:</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Checkout Code</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">fetch-depth</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Setup Node.js</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">node-version</span><span class="kw">:</span><span class="at"> </span><span class="dv">18</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">cache</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;npm&#39;</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Install Dependencies</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm ci</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Run Linter (ESLint)</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">id</span><span class="kw">:</span><span class="at"> linting</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">continue-on-error</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm run lint -- --format json -o lint-report.json</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Run Build Check</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">id</span><span class="kw">:</span><span class="at"> building</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">continue-on-error</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm run build 2&gt; build-error.log</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Auto-Resolve Jira Ticket (On Pipeline Success)</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> steps.linting.outcome == &#39;success&#39; &amp;&amp; steps.building.outcome == &#39;success&#39;</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_BASE_URL</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_BASE_URL }}</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_USER_EMAIL</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_USER_EMAIL }}</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_API_TOKEN</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_API_TOKEN }}</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_PROJECT_KEY</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_PROJECT_KEY }}</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">COMMIT_SHA</span><span class="kw">:</span><span class="at"> ${{ github.sha }}</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">RUN_URL</span><span class="kw">:</span><span class="at"> ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">PIPELINE_STATUS</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;success&#39;</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> node scripts/jira-report-automation.js</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Report Failures &amp; AI Analysis to Jira (On Pipeline Failure)</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> steps.linting.outcome == &#39;failure&#39; || steps.building.outcome == &#39;failure&#39;</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_BASE_URL</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_BASE_URL }}</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_USER_EMAIL</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_USER_EMAIL }}</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_API_TOKEN</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_API_TOKEN }}</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">JIRA_PROJECT_KEY</span><span class="kw">:</span><span class="at"> ${{ secrets.JIRA_PROJECT_KEY }}</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">GEMINI_API_KEY</span><span class="kw">:</span><span class="at"> ${{ secrets.GEMINI_API_KEY }}</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">COMMIT_SHA</span><span class="kw">:</span><span class="at"> ${{ github.sha }}</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">COMMIT_MSG</span><span class="kw">:</span><span class="at"> ${{ github.event.head_commit.message }}</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">COMMIT_AUTHOR_EMAIL</span><span class="kw">:</span><span class="at"> ${{ github.event.head_commit.author.email }}</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">COMMIT_AUTHOR_NAME</span><span class="kw">:</span><span class="at"> ${{ github.event.head_commit.author.name }}</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">RUN_URL</span><span class="kw">:</span><span class="at"> ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">PIPELINE_STATUS</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;failure&#39;</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> node scripts/jira-report-automation.js</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Fail Workflow Status</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> steps.linting.outcome == &#39;failure&#39; || steps.building.outcome == &#39;failure&#39;</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>          echo &quot;Build or lint checks failed. Jira ticket created.&quot;</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>          exit 1</span></code></pre></div>
+<h3 id="b.-jira-engine-script-scriptsjira-report-automation.js">B. Jira
+Engine Script (<code>scripts/jira-report-automation.js</code>)</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> fs <span class="op">=</span> <span class="pp">require</span>(<span class="st">&#39;fs&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> https <span class="op">=</span> <span class="pp">require</span>(<span class="st">&#39;https&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  JIRA_BASE_URL<span class="op">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  JIRA_USER_EMAIL<span class="op">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  JIRA_API_TOKEN<span class="op">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  JIRA_PROJECT_KEY<span class="op">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  GEMINI_API_KEY<span class="op">,</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  COMMIT_SHA<span class="op">,</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  COMMIT_MSG<span class="op">,</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  COMMIT_AUTHOR_EMAIL<span class="op">,</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  COMMIT_AUTHOR_NAME<span class="op">,</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  RUN_URL<span class="op">,</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  PIPELINE_STATUS</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>} <span class="op">=</span> <span class="bu">process</span><span class="op">.</span><span class="at">env</span><span class="op">;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="op">!</span>JIRA_BASE_URL <span class="op">||</span> <span class="op">!</span>JIRA_USER_EMAIL <span class="op">||</span> <span class="op">!</span>JIRA_API_TOKEN <span class="op">||</span> <span class="op">!</span>JIRA_PROJECT_KEY) {</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(<span class="st">&#39;[ERROR] Missing required Jira environment variables.&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="bu">process</span><span class="op">.</span><span class="fu">exit</span>(<span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> authHeader <span class="op">=</span> <span class="st">&#39;Basic &#39;</span> <span class="op">+</span> <span class="bu">Buffer</span><span class="op">.</span><span class="fu">from</span>(<span class="vs">`</span><span class="sc">${</span>JIRA_USER_EMAIL<span class="sc">}</span><span class="vs">:</span><span class="sc">${</span>JIRA_API_TOKEN<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">toString</span>(<span class="st">&#39;base64&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">cleanAndSanitizeText</span>(text) {</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>text) <span class="cf">return</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> cleaned <span class="op">=</span> text</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\u</span><span class="ss">001b</span><span class="sc">\[[0-9;]*[a-zA-Z]</span><span class="ss">/g</span><span class="op">,</span> <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]</span><span class="ss">/g</span><span class="op">,</span> <span class="st">&#39;&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  cleaned <span class="op">=</span> cleaned<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">(</span><span class="ss">api</span><span class="sc">[_-]?</span><span class="ss">key</span><span class="sc">|</span><span class="ss">secret</span><span class="sc">|</span><span class="ss">token</span><span class="sc">|</span><span class="ss">password</span><span class="sc">|</span><span class="ss">auth</span><span class="sc">|</span><span class="ss">bearer</span><span class="sc">)\s*[:=]\s*[&#39;&quot;]?[a-zA-Z0-9_\-=.]+[&#39;&quot;]?</span><span class="ss">/gi</span><span class="op">,</span> <span class="st">&#39;$1: [REDACTED_SECRET]&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> cleaned<span class="op">;</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">jiraApiRequest</span>(endpoint<span class="op">,</span> method <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> body <span class="op">=</span> <span class="kw">null</span>) {</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> url <span class="op">=</span> <span class="kw">new</span> <span class="fu">URL</span>(endpoint<span class="op">,</span> JIRA_BASE_URL)<span class="op">;</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> options <span class="op">=</span> {</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    method<span class="op">,</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="dt">headers</span><span class="op">:</span> {</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">&#39;Authorization&#39;</span><span class="op">:</span> authHeader<span class="op">,</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>      <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span><span class="op">,</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>      <span class="st">&#39;Accept&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Promise</span>((resolve<span class="op">,</span> reject) <span class="kw">=&gt;</span> {</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> req <span class="op">=</span> https<span class="op">.</span><span class="fu">request</span>(url<span class="op">,</span> options<span class="op">,</span> (res) <span class="kw">=&gt;</span> {</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>      <span class="kw">let</span> data <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>      res<span class="op">.</span><span class="fu">on</span>(<span class="st">&#39;data&#39;</span><span class="op">,</span> chunk <span class="kw">=&gt;</span> data <span class="op">+=</span> chunk)<span class="op">;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>      res<span class="op">.</span><span class="fu">on</span>(<span class="st">&#39;end&#39;</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (res<span class="op">.</span><span class="at">statusCode</span> <span class="op">&gt;=</span> <span class="dv">200</span> <span class="op">&amp;&amp;</span> res<span class="op">.</span><span class="at">statusCode</span> <span class="op">&lt;</span> <span class="dv">300</span>) {</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>          <span class="fu">resolve</span>(data <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(data) <span class="op">:</span> {})<span class="op">;</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>          <span class="fu">reject</span>(<span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`Jira API Error [HTTP </span><span class="sc">${</span>res<span class="op">.</span><span class="at">statusCode</span><span class="sc">}</span><span class="vs">]: </span><span class="sc">${</span>data<span class="sc">}</span><span class="vs">`</span>))<span class="op">;</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>      })<span class="op">;</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    req<span class="op">.</span><span class="fu">on</span>(<span class="st">&#39;error&#39;</span><span class="op">,</span> reject)<span class="op">;</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (body) req<span class="op">.</span><span class="fu">write</span>(<span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(body))<span class="op">;</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    req<span class="op">.</span><span class="fu">end</span>()<span class="op">;</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">getGeminiAiAnalysis</span>(errorLog) {</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>GEMINI_API_KEY) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> prompt <span class="op">=</span> <span class="vs">`You are a Senior Software Engineer inspecting a failed CI build for a Web/Mobile project.</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="vs">Analyze the following error log and provide:</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="vs">1. Root Cause Summary (max 2 short sentences).</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="vs">2. Suggested Code Fix (concrete code snippet recommendation).</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a><span class="vs">Error Log:</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="sc">${</span>errorLog<span class="op">.</span><span class="fu">substring</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">2500</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> bodyData <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    <span class="dt">contents</span><span class="op">:</span> [{ <span class="dt">parts</span><span class="op">:</span> [{ <span class="dt">text</span><span class="op">:</span> prompt }] }]</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> models <span class="op">=</span> [<span class="st">&#39;gemini-2.5-flash&#39;</span><span class="op">,</span> <span class="st">&#39;gemini-2.0-flash&#39;</span><span class="op">,</span> <span class="st">&#39;gemini-1.5-flash-latest&#39;</span>]<span class="op">;</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> model <span class="kw">of</span> models) {</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> url <span class="op">=</span> <span class="kw">new</span> <span class="fu">URL</span>(<span class="vs">`https://generativelanguage.googleapis.com/v1beta/models/</span><span class="sc">${</span>model<span class="sc">}</span><span class="vs">:generateContent?key=</span><span class="sc">${</span>GEMINI_API_KEY<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> options <span class="op">=</span> {</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>      <span class="dt">method</span><span class="op">:</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>      <span class="dt">headers</span><span class="op">:</span> { <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span> }</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> aiResult <span class="op">=</span> <span class="cf">await</span> <span class="kw">new</span> <span class="bu">Promise</span>((resolve) <span class="kw">=&gt;</span> {</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> req <span class="op">=</span> https<span class="op">.</span><span class="fu">request</span>(url<span class="op">,</span> options<span class="op">,</span> (res) <span class="kw">=&gt;</span> {</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>        <span class="kw">let</span> data <span class="op">=</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">on</span>(<span class="st">&#39;data&#39;</span><span class="op">,</span> chunk <span class="kw">=&gt;</span> data <span class="op">+=</span> chunk)<span class="op">;</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">on</span>(<span class="st">&#39;end&#39;</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>          <span class="cf">try</span> {</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>            <span class="kw">const</span> parsed <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(data)<span class="op">;</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>            <span class="kw">const</span> aiResponse <span class="op">=</span> parsed<span class="op">.</span><span class="at">candidates</span><span class="op">?.</span>[<span class="dv">0</span>]<span class="op">?.</span><span class="at">content</span><span class="op">?.</span><span class="at">parts</span><span class="op">?.</span>[<span class="dv">0</span>]<span class="op">?.</span><span class="at">text</span><span class="op">;</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (aiResponse) {</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>              <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`[AI] Received AI diagnosis using model </span><span class="sc">${</span>model<span class="sc">}</span><span class="vs">.`</span>)<span class="op">;</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>              <span class="fu">resolve</span>(<span class="fu">cleanAndSanitizeText</span>(aiResponse))<span class="op">;</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>            } <span class="cf">else</span> {</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>              <span class="fu">resolve</span>(<span class="kw">null</span>)<span class="op">;</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>          } <span class="cf">catch</span> (e) {</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>            <span class="fu">resolve</span>(<span class="kw">null</span>)<span class="op">;</span></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>          }</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>        })<span class="op">;</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>      })<span class="op">;</span></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>      req<span class="op">.</span><span class="fu">on</span>(<span class="st">&#39;error&#39;</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">resolve</span>(<span class="kw">null</span>))<span class="op">;</span></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>      req<span class="op">.</span><span class="fu">write</span>(bodyData)<span class="op">;</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>      req<span class="op">.</span><span class="fu">end</span>()<span class="op">;</span></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (aiResult) <span class="cf">return</span> aiResult<span class="op">;</span></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">getJiraAccountId</span>(email) {</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>email) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> users <span class="op">=</span> <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/api/3/user/search?query=</span><span class="sc">${</span><span class="pp">encodeURIComponent</span>(email)<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (users <span class="op">&amp;&amp;</span> users<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">0</span>) <span class="cf">return</span> users[<span class="dv">0</span>]<span class="op">.</span><span class="at">accountId</span><span class="op">;</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (err) {}</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">getActiveSprintId</span>() {</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> boards <span class="op">=</span> <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/agile/1.0/board?projectKeyOrId=</span><span class="sc">${</span>JIRA_PROJECT_KEY<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (boards<span class="op">.</span><span class="at">values</span> <span class="op">&amp;&amp;</span> boards<span class="op">.</span><span class="at">values</span><span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> boardId <span class="op">=</span> boards<span class="op">.</span><span class="at">values</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">id</span><span class="op">;</span></span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> sprints <span class="op">=</span> <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/agile/1.0/board/</span><span class="sc">${</span>boardId<span class="sc">}</span><span class="vs">/sprint?state=active`</span>)<span class="op">;</span></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (sprints<span class="op">.</span><span class="at">values</span> <span class="op">&amp;&amp;</span> sprints<span class="op">.</span><span class="at">values</span><span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">0</span>) <span class="cf">return</span> sprints<span class="op">.</span><span class="at">values</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">id</span><span class="op">;</span></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (err) {}</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">moveIssueToSprint</span>(issueKey<span class="op">,</span> sprintId) {</span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>issueKey <span class="op">||</span> <span class="op">!</span>sprintId) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/agile/1.0/sprint/</span><span class="sc">${</span>sprintId<span class="sc">}</span><span class="vs">/issue`</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { <span class="dt">issues</span><span class="op">:</span> [issueKey] })<span class="op">;</span></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`[JIRA] Assigned </span><span class="sc">${</span>issueKey<span class="sc">}</span><span class="vs"> to Active Sprint ID </span><span class="sc">${</span>sprintId<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (err) {}</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">searchOpenFailureTickets</span>() {</span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> jql <span class="op">=</span> <span class="vs">`project = &quot;</span><span class="sc">${</span>JIRA_PROJECT_KEY<span class="sc">}</span><span class="vs">&quot; AND statusCategory != Done AND summary ~ &quot;[DEV-FAIL-&quot;`</span><span class="op">;</span></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="st">&#39;/rest/api/3/search/jql&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { jql })<span class="op">;</span></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result<span class="op">.</span><span class="at">issues</span> <span class="op">||</span> []<span class="op">;</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (err) {</span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> {</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="st">&#39;/rest/api/3/search&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { jql })<span class="op">;</span></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> result<span class="op">.</span><span class="at">issues</span> <span class="op">||</span> []<span class="op">;</span></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">catch</span> (err2) {</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> []<span class="op">;</span></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">handlePipelineSuccess</span>(shortCommit) {</span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&#39;[AUTO-RESOLVE] Pipeline passed! Resolving open failure tickets...&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> openTickets <span class="op">=</span> <span class="cf">await</span> <span class="fu">searchOpenFailureTickets</span>()<span class="op">;</span></span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> ticket <span class="kw">of</span> openTickets) {</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> {</span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> transitionsRes <span class="op">=</span> <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/api/3/issue/</span><span class="sc">${</span>ticket<span class="op">.</span><span class="at">key</span><span class="sc">}</span><span class="vs">/transitions`</span>)<span class="op">;</span></span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> doneTransition <span class="op">=</span> transitionsRes<span class="op">.</span><span class="at">transitions</span><span class="op">?.</span><span class="fu">find</span>(t <span class="kw">=&gt;</span> </span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>        t<span class="op">.</span><span class="at">name</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">.</span><span class="fu">includes</span>(<span class="st">&#39;done&#39;</span>) <span class="op">||</span> </span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>        t<span class="op">.</span><span class="at">name</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">.</span><span class="fu">includes</span>(<span class="st">&#39;resolve&#39;</span>) <span class="op">||</span> </span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a>        t<span class="op">.</span><span class="at">name</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">.</span><span class="fu">includes</span>(<span class="st">&#39;closed&#39;</span>)</span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>      )<span class="op">;</span></span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (doneTransition) {</span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a>        <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/api/3/issue/</span><span class="sc">${</span>ticket<span class="op">.</span><span class="at">key</span><span class="sc">}</span><span class="vs">/transitions`</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> {</span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a>          <span class="dt">transition</span><span class="op">:</span> { <span class="dt">id</span><span class="op">:</span> doneTransition<span class="op">.</span><span class="at">id</span> }</span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>        })<span class="op">;</span></span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> commentBody <span class="op">=</span> {</span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>        <span class="dt">body</span><span class="op">:</span> {</span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>          <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;doc&#39;</span><span class="op">,</span></span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a>          <span class="dt">version</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a>          <span class="dt">content</span><span class="op">:</span> [</span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>            {</span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a>              <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;paragraph&#39;</span><span class="op">,</span></span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a>              <span class="dt">content</span><span class="op">:</span> [</span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a>                { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;✅ &#39;</span> }<span class="op">,</span></span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a>                { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="vs">`Automated checks passed on commit </span><span class="sc">${</span>shortCommit<span class="sc">}</span><span class="vs">. `</span><span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;strong&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a>                { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;Issue has been automatically resolved!&#39;</span> }</span>
+<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>              ]</span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>          ]</span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a>      }<span class="op">;</span></span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>      <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/api/3/issue/</span><span class="sc">${</span>ticket<span class="op">.</span><span class="at">key</span><span class="sc">}</span><span class="vs">/comment`</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> commentBody)<span class="op">;</span></span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a>      <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`[AUTO-RESOLVE] Resolved ticket </span><span class="sc">${</span>ticket<span class="op">.</span><span class="at">key</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">catch</span> (err) {}</span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">handlePipelineFailure</span>(shortCommit) {</span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> failures <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (fs<span class="op">.</span><span class="fu">existsSync</span>(<span class="st">&#39;lint-report.json&#39;</span>)) {</span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> {</span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> lintReport <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(fs<span class="op">.</span><span class="fu">readFileSync</span>(<span class="st">&#39;lint-report.json&#39;</span><span class="op">,</span> <span class="st">&#39;utf8&#39;</span>))<span class="op">;</span></span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="bu">Array</span><span class="op">.</span><span class="fu">isArray</span>(lintReport)) {</span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>        lintReport<span class="op">.</span><span class="fu">filter</span>(file <span class="kw">=&gt;</span> file<span class="op">.</span><span class="at">errorCount</span> <span class="op">&gt;</span> <span class="dv">0</span>)<span class="op">.</span><span class="fu">forEach</span>(file <span class="kw">=&gt;</span> {</span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>          file<span class="op">.</span><span class="at">messages</span><span class="op">.</span><span class="fu">filter</span>(m <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">severity</span> <span class="op">===</span> <span class="dv">2</span>)<span class="op">.</span><span class="fu">forEach</span>(m <span class="kw">=&gt;</span> {</span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>            failures<span class="op">.</span><span class="fu">push</span>(<span class="fu">cleanAndSanitizeText</span>(<span class="vs">`[Lint Error] </span><span class="sc">${</span>file<span class="op">.</span><span class="at">filePath</span><span class="sc">}</span><span class="vs">:</span><span class="sc">${</span>m<span class="op">.</span><span class="at">line</span><span class="sc">}</span><span class="vs">:</span><span class="sc">${</span>m<span class="op">.</span><span class="at">column</span><span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>m<span class="op">.</span><span class="at">message</span><span class="sc">}</span><span class="vs">`</span>))<span class="op">;</span></span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a>          })<span class="op">;</span></span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a>        })<span class="op">;</span></span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">catch</span> (e) {}</span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (fs<span class="op">.</span><span class="fu">existsSync</span>(<span class="st">&#39;build-error.log&#39;</span>)) {</span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> {</span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> rawBuildLog <span class="op">=</span> fs<span class="op">.</span><span class="fu">readFileSync</span>(<span class="st">&#39;build-error.log&#39;</span><span class="op">,</span> <span class="st">&#39;utf8&#39;</span>)<span class="op">.</span><span class="fu">trim</span>()<span class="op">;</span></span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (rawBuildLog) {</span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a>        <span class="kw">const</span> logLines <span class="op">=</span> <span class="fu">cleanAndSanitizeText</span>(rawBuildLog)<span class="op">.</span><span class="fu">split</span>(<span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)<span class="op">.</span><span class="fu">slice</span>(<span class="op">-</span><span class="dv">25</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a>        failures<span class="op">.</span><span class="fu">push</span>(<span class="vs">`[Build Error Log]</span><span class="sc">\n${</span>logLines<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">catch</span> (e) {}</span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (failures<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a>    failures<span class="op">.</span><span class="fu">push</span>(<span class="st">&#39;[Pipeline Failure] Automated checks failed. See GitHub Actions log output.&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> failureDetailsText <span class="op">=</span> failures<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">15</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">&#39;</span><span class="sc">\n\n</span><span class="st">&#39;</span>)<span class="op">;</span></span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fingerprint <span class="op">=</span> <span class="vs">`[DEV-FAIL-</span><span class="sc">${</span>shortCommit<span class="sc">}</span><span class="vs">]`</span><span class="op">;</span></span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> summaryText <span class="op">=</span> <span class="vs">`[Automation Review] Build/Test Failure on develop (</span><span class="sc">${</span>shortCommit<span class="sc">}</span><span class="vs">)`</span><span class="op">;</span></span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> aiDiagnosis <span class="op">=</span> <span class="cf">await</span> <span class="fu">getGeminiAiAnalysis</span>(failureDetailsText)<span class="op">;</span></span>
+<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> assigneeAccountId <span class="op">=</span> <span class="cf">await</span> <span class="fu">getJiraAccountId</span>(COMMIT_AUTHOR_EMAIL)<span class="op">;</span></span>
+<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> activeSprintId <span class="op">=</span> <span class="cf">await</span> <span class="fu">getActiveSprintId</span>()<span class="op">;</span></span>
+<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> openTickets <span class="op">=</span> <span class="cf">await</span> <span class="fu">searchOpenFailureTickets</span>()<span class="op">;</span></span>
+<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> existingTicket <span class="op">=</span> openTickets<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> openTickets[<span class="dv">0</span>] <span class="op">:</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (existingTicket) {</span>
+<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> contentNodes <span class="op">=</span> [</span>
+<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a>      { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;paragraph&#39;</span><span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="vs">`New failure details recorded for commit </span><span class="sc">${</span>shortCommit<span class="sc">}</span><span class="vs">:`</span> }] }<span class="op">,</span></span>
+<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a>      { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;codeBlock&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">language</span><span class="op">:</span> <span class="st">&#39;text&#39;</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> failureDetailsText }] }</span>
+<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">;</span></span>
+<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (aiDiagnosis) {</span>
+<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a>      contentNodes<span class="op">.</span><span class="fu">push</span>(</span>
+<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;heading&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">level</span><span class="op">:</span> <span class="dv">3</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;🤖 AI Root-Cause Diagnosis &amp; Fix Suggestion&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;codeBlock&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">language</span><span class="op">:</span> <span class="st">&#39;text&#39;</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> aiDiagnosis }] }</span>
+<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a>      )<span class="op">;</span></span>
+<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a>    contentNodes<span class="op">.</span><span class="fu">push</span>({</span>
+<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a>      <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;paragraph&#39;</span><span class="op">,</span></span>
+<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a>      <span class="dt">content</span><span class="op">:</span> [</span>
+<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;GitHub Actions Run: &#39;</span> }<span class="op">,</span></span>
+<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> RUN_URL <span class="op">||</span> <span class="st">&#39;N/A&#39;</span><span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> RUN_URL <span class="op">?</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;link&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">href</span><span class="op">:</span> RUN_URL } }] <span class="op">:</span> [] }</span>
+<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a>      ]</span>
+<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="vs">`/rest/api/3/issue/</span><span class="sc">${</span>existingTicket<span class="op">.</span><span class="at">key</span><span class="sc">}</span><span class="vs">/comment`</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> {</span>
+<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a>      <span class="dt">body</span><span class="op">:</span> { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;doc&#39;</span><span class="op">,</span> <span class="dt">version</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">content</span><span class="op">:</span> contentNodes }</span>
+<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-267"><a href="#cb3-267" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (activeSprintId) <span class="cf">await</span> <span class="fu">moveIssueToSprint</span>(existingTicket<span class="op">.</span><span class="at">key</span><span class="op">,</span> activeSprintId)<span class="op">;</span></span>
+<span id="cb3-268"><a href="#cb3-268" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb3-269"><a href="#cb3-269" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> descriptionNodes <span class="op">=</span> [</span>
+<span id="cb3-270"><a href="#cb3-270" aria-hidden="true" tabindex="-1"></a>      {</span>
+<span id="cb3-271"><a href="#cb3-271" aria-hidden="true" tabindex="-1"></a>        <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;paragraph&#39;</span><span class="op">,</span></span>
+<span id="cb3-272"><a href="#cb3-272" aria-hidden="true" tabindex="-1"></a>        <span class="dt">content</span><span class="op">:</span> [</span>
+<span id="cb3-273"><a href="#cb3-273" aria-hidden="true" tabindex="-1"></a>          { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;Automated test/review pipeline detected errors on commit &#39;</span> }<span class="op">,</span></span>
+<span id="cb3-274"><a href="#cb3-274" aria-hidden="true" tabindex="-1"></a>          { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>shortCommit<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;strong&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-275"><a href="#cb3-275" aria-hidden="true" tabindex="-1"></a>          { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39; pushed to branch &#39;</span> }<span class="op">,</span></span>
+<span id="cb3-276"><a href="#cb3-276" aria-hidden="true" tabindex="-1"></a>          { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;develop&#39;</span><span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;code&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-277"><a href="#cb3-277" aria-hidden="true" tabindex="-1"></a>          { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="vs">` by </span><span class="sc">${</span>COMMIT_AUTHOR_NAME <span class="op">||</span> <span class="st">&#39;Developer&#39;</span><span class="sc">}</span><span class="vs"> (</span><span class="sc">${</span>COMMIT_AUTHOR_EMAIL <span class="op">||</span> <span class="st">&#39;N/A&#39;</span><span class="sc">}</span><span class="vs">).`</span> }</span>
+<span id="cb3-278"><a href="#cb3-278" aria-hidden="true" tabindex="-1"></a>        ]</span>
+<span id="cb3-279"><a href="#cb3-279" aria-hidden="true" tabindex="-1"></a>      }<span class="op">,</span></span>
+<span id="cb3-280"><a href="#cb3-280" aria-hidden="true" tabindex="-1"></a>      { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;heading&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">level</span><span class="op">:</span> <span class="dv">3</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;Commit Message&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-281"><a href="#cb3-281" aria-hidden="true" tabindex="-1"></a>      { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;paragraph&#39;</span><span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="fu">cleanAndSanitizeText</span>(COMMIT_MSG) <span class="op">||</span> <span class="st">&#39;No commit message&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-282"><a href="#cb3-282" aria-hidden="true" tabindex="-1"></a>      { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;heading&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">level</span><span class="op">:</span> <span class="dv">3</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;Failure Details&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-283"><a href="#cb3-283" aria-hidden="true" tabindex="-1"></a>      { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;codeBlock&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">language</span><span class="op">:</span> <span class="st">&#39;text&#39;</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> failureDetailsText }] }</span>
+<span id="cb3-284"><a href="#cb3-284" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">;</span></span>
+<span id="cb3-285"><a href="#cb3-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-286"><a href="#cb3-286" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (aiDiagnosis) {</span>
+<span id="cb3-287"><a href="#cb3-287" aria-hidden="true" tabindex="-1"></a>      descriptionNodes<span class="op">.</span><span class="fu">push</span>(</span>
+<span id="cb3-288"><a href="#cb3-288" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;heading&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">level</span><span class="op">:</span> <span class="dv">3</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;🤖 AI Root-Cause Diagnosis &amp; Fix Suggestion&#39;</span> }] }<span class="op">,</span></span>
+<span id="cb3-289"><a href="#cb3-289" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;codeBlock&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">language</span><span class="op">:</span> <span class="st">&#39;text&#39;</span> }<span class="op">,</span> <span class="dt">content</span><span class="op">:</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> aiDiagnosis }] }</span>
+<span id="cb3-290"><a href="#cb3-290" aria-hidden="true" tabindex="-1"></a>      )<span class="op">;</span></span>
+<span id="cb3-291"><a href="#cb3-291" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-292"><a href="#cb3-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-293"><a href="#cb3-293" aria-hidden="true" tabindex="-1"></a>    descriptionNodes<span class="op">.</span><span class="fu">push</span>({</span>
+<span id="cb3-294"><a href="#cb3-294" aria-hidden="true" tabindex="-1"></a>      <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;paragraph&#39;</span><span class="op">,</span></span>
+<span id="cb3-295"><a href="#cb3-295" aria-hidden="true" tabindex="-1"></a>      <span class="dt">content</span><span class="op">:</span> [</span>
+<span id="cb3-296"><a href="#cb3-296" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">&#39;View full build log: &#39;</span> }<span class="op">,</span></span>
+<span id="cb3-297"><a href="#cb3-297" aria-hidden="true" tabindex="-1"></a>        { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;text&#39;</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> RUN_URL <span class="op">||</span> <span class="st">&#39;N/A&#39;</span><span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> RUN_URL <span class="op">?</span> [{ <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;link&#39;</span><span class="op">,</span> <span class="dt">attrs</span><span class="op">:</span> { <span class="dt">href</span><span class="op">:</span> RUN_URL } }] <span class="op">:</span> [] }</span>
+<span id="cb3-298"><a href="#cb3-298" aria-hidden="true" tabindex="-1"></a>      ]</span>
+<span id="cb3-299"><a href="#cb3-299" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb3-300"><a href="#cb3-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-301"><a href="#cb3-301" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> issueBody <span class="op">=</span> {</span>
+<span id="cb3-302"><a href="#cb3-302" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fields</span><span class="op">:</span> {</span>
+<span id="cb3-303"><a href="#cb3-303" aria-hidden="true" tabindex="-1"></a>        <span class="dt">project</span><span class="op">:</span> { <span class="dt">key</span><span class="op">:</span> JIRA_PROJECT_KEY }<span class="op">,</span></span>
+<span id="cb3-304"><a href="#cb3-304" aria-hidden="true" tabindex="-1"></a>        <span class="dt">summary</span><span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>summaryText<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>fingerprint<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb3-305"><a href="#cb3-305" aria-hidden="true" tabindex="-1"></a>        <span class="dt">issuetype</span><span class="op">:</span> { <span class="dt">name</span><span class="op">:</span> <span class="st">&#39;Bug&#39;</span> }<span class="op">,</span></span>
+<span id="cb3-306"><a href="#cb3-306" aria-hidden="true" tabindex="-1"></a>        <span class="op">...</span>(assigneeAccountId <span class="op">&amp;&amp;</span> { <span class="dt">assignee</span><span class="op">:</span> { <span class="dt">accountId</span><span class="op">:</span> assigneeAccountId } })<span class="op">,</span></span>
+<span id="cb3-307"><a href="#cb3-307" aria-hidden="true" tabindex="-1"></a>        <span class="dt">description</span><span class="op">:</span> { <span class="dt">type</span><span class="op">:</span> <span class="st">&#39;doc&#39;</span><span class="op">,</span> <span class="dt">version</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">content</span><span class="op">:</span> descriptionNodes }</span>
+<span id="cb3-308"><a href="#cb3-308" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb3-309"><a href="#cb3-309" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
+<span id="cb3-310"><a href="#cb3-310" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-311"><a href="#cb3-311" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> created <span class="op">=</span> <span class="cf">await</span> <span class="fu">jiraApiRequest</span>(<span class="st">&#39;/rest/api/3/issue&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> issueBody)<span class="op">;</span></span>
+<span id="cb3-312"><a href="#cb3-312" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`[JIRA] Created ticket: </span><span class="sc">${</span>created<span class="op">.</span><span class="at">key</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-313"><a href="#cb3-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-314"><a href="#cb3-314" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (activeSprintId <span class="op">&amp;&amp;</span> created<span class="op">.</span><span class="at">key</span>) {</span>
+<span id="cb3-315"><a href="#cb3-315" aria-hidden="true" tabindex="-1"></a>      <span class="cf">await</span> <span class="fu">moveIssueToSprint</span>(created<span class="op">.</span><span class="at">key</span><span class="op">,</span> activeSprintId)<span class="op">;</span></span>
+<span id="cb3-316"><a href="#cb3-316" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-317"><a href="#cb3-317" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-318"><a href="#cb3-318" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-319"><a href="#cb3-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-320"><a href="#cb3-320" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">main</span>() {</span>
+<span id="cb3-321"><a href="#cb3-321" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> shortCommit <span class="op">=</span> COMMIT_SHA <span class="op">?</span> COMMIT_SHA<span class="op">.</span><span class="fu">substring</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">7</span>) <span class="op">:</span> <span class="st">&#39;HEAD&#39;</span><span class="op">;</span></span>
+<span id="cb3-322"><a href="#cb3-322" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (PIPELINE_STATUS <span class="op">===</span> <span class="st">&#39;success&#39;</span>) {</span>
+<span id="cb3-323"><a href="#cb3-323" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">handlePipelineSuccess</span>(shortCommit)<span class="op">;</span></span>
+<span id="cb3-324"><a href="#cb3-324" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb3-325"><a href="#cb3-325" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">handlePipelineFailure</span>(shortCommit)<span class="op">;</span></span>
+<span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a><span class="fu">main</span>()<span class="op">.</span><span class="fu">catch</span>(err <span class="kw">=&gt;</span> {</span>
+<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">error</span>(<span class="st">&#39;[ERROR] Jira Bot failed:&#39;</span><span class="op">,</span> err<span class="op">.</span><span class="at">message</span>)<span class="op">;</span></span>
+<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a>  <span class="bu">process</span><span class="op">.</span><span class="fu">exit</span>(<span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<hr />
+<h2 id="testing-verification-procedures">7. Testing &amp; Verification
+Procedures</h2>
+<h3 id="test-case-1-intentional-failure-ai-diagnosis">Test Case 1:
+Intentional Failure &amp; AI Diagnosis</h3>
+<ol type="1">
+<li><p>Introduce a broken line in
+<code>src/app/conditions/page.tsx</code>:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> testBroken <span class="op">=</span> <span class="op">;</span></span></code></pre></div></li>
+<li><p>Commit and push:
+<code>git commit -am "test: broken build" &amp;&amp; git push origin develop</code></p></li>
+<li><p><strong>Verify</strong>:</p>
+<ul>
+<li>GitHub Actions workflow turns <strong>Red</strong>.</li>
+<li>A Bug ticket is created in Jira assigned to <strong>Sprint
+79</strong>.</li>
+<li>Ticket description contains the build log + <strong>AI Root-Cause
+Diagnosis &amp; Code Fix</strong>.</li>
+</ul></li>
+</ol>
+<h3 id="test-case-2-clean-fix-auto-resolution">Test Case 2: Clean Fix
+&amp; Auto-Resolution</h3>
+<ol type="1">
+<li>Remove <code>const testBroken = ;</code> to fix the syntax
+error.</li>
+<li>Commit and push:
+<code>git commit -am "fix: clean build" &amp;&amp; git push origin develop</code></li>
+<li><strong>Verify</strong>:
+<ul>
+<li>GitHub Actions workflow turns <strong>Green</strong>.</li>
+<li>Open Bug ticket in Jira automatically transitions to
+<strong><code>Done</code></strong> with a resolution comment.</li>
+</ul></li>
+</ol>
+</body>
+</html>
