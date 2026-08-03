@@ -38,7 +38,7 @@ jobs:
         run: npm run build 2> build-error.log
 
       - name: Report Failures to Jira Ticket
-        if: steps.linting.outcome == 'failure' || steps.building.outcome == 'failure'
+        if: always() && (steps.linting.outcome == 'failure' || steps.building.outcome == 'failure')
         env:
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
           JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
@@ -50,3 +50,9 @@ jobs:
           COMMIT_AUTHOR_NAME: ${{ github.event.head_commit.author.name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/jira-report-automation.js
+
+      - name: Fail Workflow Status
+        if: steps.linting.outcome == 'failure' || steps.building.outcome == 'failure'
+        run: |
+          echo "Build or lint checks failed. Jira ticket created."
+          exit 1

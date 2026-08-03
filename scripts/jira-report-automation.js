@@ -22,6 +22,14 @@ if (!JIRA_BASE_URL || !JIRA_USER_EMAIL || !JIRA_API_TOKEN || !JIRA_PROJECT_KEY) 
 
 const authHeader = 'Basic ' + Buffer.from(`${JIRA_USER_EMAIL}:${JIRA_API_TOKEN}`).toString('base64');
 
+// Utility to clean ANSI color codes & non-printable control characters for Jira API compatibility
+function cleanText(text) {
+  if (!text) return '';
+  return text
+    .replace(/\u001b\[[0-9;]*[a-zA-Z]/g, '') // Strip ANSI escape sequences
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, ''); // Strip control chars
+}
+
 // Helper for HTTP requests to Jira REST API v3
 async function jiraApiRequest(endpoint, method = 'GET', body = null) {
   const url = new URL(endpoint, JIRA_BASE_URL);
@@ -93,11 +101,13 @@ async function main() {
   if (fs.existsSync('lint-report.json')) {
     try {
       const lintReport = JSON.parse(fs.readFileSync('lint-report.json', 'utf8'));
-      lintReport.filter(file => file.errorCount > 0).forEach(file => {
-        file.messages.filter(m => m.severity === 2).forEach(m => {
-          failures.push(`[Lint Error] ${file.filePath}:${m.line}:${m.column} - ${m.message} (${m.ruleId || 'eslint'})`);
+      if (Array.isArray(lintReport)) {
+        lintReport.filter(file => file.errorCount > 0).forEach(file => {
+          file.messages.filter(m => m.severity === 2).forEach(m => {
+            failures.push(cleanText(`[Lint Error] ${file.filePath}:${m.line}:${m.column} - ${m.message} (${m.ruleId || 'eslint'})`));
+          });
         });
-      });
+      }
     } catch (e) {
       failures.push('[Lint] Could not parse lint-report.json file.');
     }
@@ -106,10 +116,10 @@ async function main() {
   // 2. Read Build Log if present
   if (fs.existsSync('build-error.log')) {
     try {
-      const buildLog = fs.readFileSync('build-error.log', 'utf8').trim();
-      if (buildLog) {
-        // Extract last 20 lines of build error log
-        const logLines = buildLog.split('\n').slice(-20).join('\n');
+      const rawBuildLog = fs.readFileSync('build-error.log', 'utf8').trim();
+      if (rawBuildLog) {
+        const cleanBuildLog = cleanText(rawBuildLog);
+        const logLines = cleanBuildLog.split('\n').slice(-25).join('\n');
         failures.push(`[Build Error Log]\n${logLines}`);
       }
     } catch (e) {
@@ -125,7 +135,7 @@ async function main() {
   const shortCommit = COMMIT_SHA ? COMMIT_SHA.substring(0, 7) : 'HEAD';
   const fingerprint = `[DEV-FAIL-${shortCommit}]`;
   const summaryText = `[Automation Review] Build/Test Failure on develop (${shortCommit})`;
-  const failureDetailsText = failures.slice(0, 15).join('\n\n'); // Limit output size
+  const failureDetailsText = cleanText(failures.slice(0, 15).join('\n\n'));
 
   const assigneeAccountId = await getJiraAccountId(COMMIT_AUTHOR_EMAIL);
   const existingTicket = await findExistingTicket(fingerprint);
@@ -188,7 +198,7 @@ async function main() {
             },
             {
               type: 'paragraph',
-              content: [{ type: 'text', text: COMMIT_MSG || 'No commit message' }]
+              content: [{ type: 'text', text: cleanText(COMMIT_MSG) || 'No commit message' }]
             },
             {
               type: 'heading',

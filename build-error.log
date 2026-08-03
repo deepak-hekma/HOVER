@@ -1,0 +1,17 @@
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./src/app/conditions/page.tsx:7:1
+Expression expected
+  [90m 5 |[0m easeInOut
+  [90m 6 |[0m [32m"Medically reviewed guides for 17 health conditions, from plain-language overviews to acti...[0m
+[31m[1m>[0m [90m 7 |[0m };
+  [90m   |[0m [31m[1m^[0m
+  [90m 8 |[0m
+  [90m 9 |[0m [36mexport[0m [36mdefault[0m [36mfunction[0m [33mPage[0m() {
+  [90m10 |[0m   [36mreturn[0m <[33mConditionsPage[0m />;
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (./src/app/conditions/page.tsx:7:1)
