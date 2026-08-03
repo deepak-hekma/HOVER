@@ -15,7 +15,7 @@ const {
   PR_BRANCH,
   PR_URL,
   PR_BODY,
-  REPO_FULL_NAME // e.g. "deepak-hekma/HOVER"
+  REPO_FULL_NAME
 } = process.env;
 
 if (!GITHUB_TOKEN || !GEMINI_API_KEY) {
@@ -73,6 +73,28 @@ function extractJiraKey() {
   return null;
 }
 
+// Fetch Active Sprint ID for the Jira Project
+async function getActiveSprintId() {
+  if (!JIRA_BASE_URL || !authHeaderJira || !JIRA_PROJECT_KEY) return null;
+  try {
+    const boards = await httpsRequest(`${JIRA_BASE_URL}/rest/agile/1.0/board?projectKeyOrId=${JIRA_PROJECT_KEY}`, {
+      headers: { 'Authorization': authHeaderJira }
+    });
+    if (boards.values && boards.values.length > 0) {
+      const boardId = boards.values[0].id;
+      const sprints = await httpsRequest(`${JIRA_BASE_URL}/rest/agile/1.0/board/${boardId}/sprint?state=active`, {
+        headers: { 'Authorization': authHeaderJira }
+      });
+      if (sprints.values && sprints.values.length > 0) {
+        return sprints.values[0].id;
+      }
+    }
+  } catch (err) {
+    console.warn('[WARN] Active Sprint lookup skipped:', err.message);
+  }
+  return null;
+}
+
 // Generate PR Code Review using Gemini API ($0 Free Tier)
 async function generateAiReview(diffText) {
   console.log('[AI] Generating AI Code Review via Gemini API...');
@@ -125,7 +147,6 @@ async function postOrUpdateGitHubPrComment(reviewContent) {
   const headers = { 'Authorization': `token ${GITHUB_TOKEN}` };
 
   try {
-    // 1. Fetch existing PR comments to check for bot tag
     const existingComments = await httpsRequest(commentsUrl, { headers });
     const botComment = existingComments.find(c => c.body && c.body.includes(commentTag));
 
@@ -144,7 +165,7 @@ async function postOrUpdateGitHubPrComment(reviewContent) {
   }
 }
 
-// Post AI Review Report to Jira Ticket Comment
+// Post AI Review Report to Existing Jira Ticket Comment
 async function postToJiraTicket(jiraKey, reviewContent) {
   if (!JIRA_BASE_URL || !authHeaderJira) {
     console.log('[JIRA] Jira credentials not configured. Skipping Jira ticket comment.');
@@ -192,6 +213,60 @@ async function postToJiraTicket(jiraKey, reviewContent) {
   }
 }
 
+// Create NEW Jira Ticket for PR if no ticket key was provided
+async function createJiraTicketForPr(reviewContent) {
+  if (!JIRA_BASE_URL || !authHeaderJira || !JIRA_PROJECT_KEY) {
+    console.log('[JIRA] Jira credentials not configured. Skipping ticket creation.');
+    return;
+  }
+
+  console.log('[JIRA] Creating NEW Jira ticket for PR Review...');
+  const activeSprintId = await getActiveSprintId();
+
+  const issueBody = {
+    fields: {
+      project: { key: JIRA_PROJECT_KEY },
+      summary: `[PR Review #${PR_NUMBER}] ${PR_TITLE}`,
+      issuetype: { name: 'Task' },
+      ...(activeSprintId && { customfield_10020: activeSprintId }),
+      description: {
+        type: 'doc',
+        version: 1,
+        content: [
+          {
+            type: 'paragraph',
+            content: [
+              { type: 'text', text: 'AI Code Review generated for Pull Request ' },
+              { type: 'text', text: `#${PR_NUMBER}`, marks: [{ type: 'strong' }] },
+              { type: 'text', text: ` (${PR_URL})`, marks: [{ type: 'link', attrs: { href: PR_URL || '' } }] }
+            ]
+          },
+          {
+            type: 'heading',
+            attrs: { level: 3 },
+            content: [{ type: 'text', text: '🤖 AI Code Review Summary' }]
+          },
+          {
+            type: 'codeBlock',
+            attrs: { language: 'markdown' },
+            content: [{ type: 'text', text: reviewContent.substring(0, 3000) }]
+          }
+        ]
+      }
+    }
+  };
+
+  try {
+    const created = await httpsRequest(`${JIRA_BASE_URL}/rest/api/3/issue`, {
+      method: 'POST',
+      headers: { 'Authorization': authHeaderJira }
+    }, issueBody);
+    console.log(`[JIRA] Created PR Review Ticket: ${created.key}`);
+  } catch (err) {
+    console.error('[ERROR] Failed to create Jira ticket for PR:', err.message);
+  }
+}
+
 async function main() {
   console.log('==================================================');
   console.log(`      AI PR Review & Jira Connector (PR #${PR_NUMBER}) `);
@@ -200,9 +275,13 @@ async function main() {
   // 1. Get Git Diff
   let diff = '';
   try {
-    diff = execSync('git diff origin/develop...HEAD -- ":!package-lock.json" ":!*.png" ":!*.jpg"', { encoding: 'utf8' });
+    diff = execSync('git diff origin/main...HEAD -- ":!package-lock.json" ":!*.png" ":!*.jpg"', { encoding: 'utf8' });
   } catch (e) {
-    diff = execSync('git diff HEAD~1...HEAD -- ":!package-lock.json" ":!*.png" ":!*.jpg"', { encoding: 'utf8' });
+    try {
+      diff = execSync('git diff origin/develop...HEAD -- ":!package-lock.json" ":!*.png" ":!*.jpg"', { encoding: 'utf8' });
+    } catch (e2) {
+      diff = execSync('git diff HEAD~1...HEAD -- ":!package-lock.json" ":!*.png" ":!*.jpg"', { encoding: 'utf8' });
+    }
   }
 
   if (!diff || diff.trim().length === 0) {
@@ -216,12 +295,12 @@ async function main() {
   // 3. Post / Update Review Comment on GitHub PR
   await postOrUpdateGitHubPrComment(aiReview);
 
-  // 4. Extract Jira Key and Post to Jira Ticket
+  // 4. Extract Jira Key and Post or Create Jira Ticket
   const jiraKey = extractJiraKey();
   if (jiraKey) {
     await postToJiraTicket(jiraKey, aiReview);
   } else {
-    console.log('[JIRA] No Jira key found in PR title/branch. (e.g. Include "HK-123" in title to link).');
+    await createJiraTicketForPr(aiReview);
   }
 }
 
