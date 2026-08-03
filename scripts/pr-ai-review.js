@@ -132,18 +132,22 @@ ${diffText.substring(0, 8000)}`;
     contents: [{ parts: [{ text: prompt }] }]
   };
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
-  
-  try {
-    const response = await httpsRequest(endpoint, { method: 'POST' }, bodyData);
-    const reviewText = response.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (reviewText) {
-      console.log('[AI] Successfully generated AI Code Review.');
-      return reviewText;
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest'];
+
+  for (const model of models) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+    try {
+      const response = await httpsRequest(endpoint, { method: 'POST' }, bodyData);
+      const reviewText = response.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reviewText) {
+        console.log(`[AI] Successfully generated AI Code Review using model ${model}.`);
+        return reviewText;
+      }
+    } catch (err) {
+      console.warn(`[WARN] Gemini model ${model} failed, trying next...`);
     }
-  } catch (err) {
-    console.error('[ERROR] Gemini AI API call failed:', err.message);
   }
+
   return '⚠️ *AI Review could not be generated for this PR.*';
 }
 

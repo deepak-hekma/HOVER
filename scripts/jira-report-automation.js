@@ -85,42 +85,43 @@ ${errorLog.substring(0, 2500)}`;
     contents: [{ parts: [{ text: prompt }] }]
   });
 
-  const url = new URL(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`);
-  const options = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  };
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest'];
 
-  return new Promise((resolve) => {
-    const req = https.request(url, options, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        try {
-          const parsed = JSON.parse(data);
-          const aiResponse = parsed.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (aiResponse) {
-            console.log('[AI] Received AI diagnosis successfully.');
-            resolve(cleanAndSanitizeText(aiResponse));
-          } else {
-            console.warn('[AI WARN] Gemini response did not contain content:', data);
+  for (const model of models) {
+    const url = new URL(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`);
+    const options = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    };
+
+    const aiResult = await new Promise((resolve) => {
+      const req = https.request(url, options, (res) => {
+        let data = '';
+        res.on('data', chunk => data += chunk);
+        res.on('end', () => {
+          try {
+            const parsed = JSON.parse(data);
+            const aiResponse = parsed.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (aiResponse) {
+              console.log(`[AI] Received AI diagnosis successfully using model ${model}.`);
+              resolve(cleanAndSanitizeText(aiResponse));
+            } else {
+              resolve(null);
+            }
+          } catch (e) {
             resolve(null);
           }
-        } catch (e) {
-          console.warn('[AI WARN] Failed to parse Gemini response:', e.message);
-          resolve(null);
-        }
+        });
       });
+      req.on('error', () => resolve(null));
+      req.write(bodyData);
+      req.end();
     });
-    req.on('error', (err) => {
-      console.warn('[AI WARN] Gemini HTTPS request error:', err.message);
-      resolve(null);
-    });
-    req.write(bodyData);
-    req.end();
-  });
+
+    if (aiResult) return aiResult;
+  }
+
+  return null;
 }
 
 // Search Jira Account ID by Git Committer Email
@@ -155,7 +156,7 @@ async function getActiveSprintId() {
   return null;
 }
 
-// Move issue to active sprint via Agile API (bypasses screen custom field restrictions)
+// Move issue to active sprint via Agile API
 async function moveIssueToSprint(issueKey, sprintId) {
   if (!issueKey || !sprintId) return;
   try {
@@ -172,12 +173,10 @@ async function moveIssueToSprint(issueKey, sprintId) {
 async function searchOpenFailureTickets() {
   const jql = `project = "${JIRA_PROJECT_KEY}" AND statusCategory != Done AND summary ~ "[DEV-FAIL-"`;
   try {
-    // Try POST /rest/api/3/search/jql (New Atlassian API)
     const result = await jiraApiRequest('/rest/api/3/search/jql', 'POST', { jql });
     return result.issues || [];
   } catch (err) {
     try {
-      // Fallback: POST /rest/api/3/search
       const result = await jiraApiRequest('/rest/api/3/search', 'POST', { jql });
       return result.issues || [];
     } catch (err2) {
@@ -281,7 +280,7 @@ async function handlePipelineFailure(shortCommit) {
   const fingerprint = `[DEV-FAIL-${shortCommit}]`;
   const summaryText = `[Automation Review] Build/Test Failure on develop (${shortCommit})`;
 
-  // Request AI Diagnosis
+  // Request AI Diagnosis with fallback models
   const aiDiagnosis = await getGeminiAiAnalysis(failureDetailsText);
 
   const assigneeAccountId = await getJiraAccountId(COMMIT_AUTHOR_EMAIL);
