@@ -22,7 +22,6 @@ if (!JIRA_BASE_URL || !JIRA_USER_EMAIL || !JIRA_API_TOKEN || !JIRA_PROJECT_KEY) 
 }
 
 const authHeader = 'Basic ' + Buffer.from(`${JIRA_USER_EMAIL}:${JIRA_API_TOKEN}`).toString('base64');
-const FINGERPRINT_TAG = '[DEV-FAIL-PIPELINE]';
 
 // Utility to clean ANSI color codes & redact sensitive tokens
 function cleanAndSanitizeText(text) {
@@ -170,9 +169,9 @@ async function moveIssueToSprint(issueKey, sprintId) {
   }
 }
 
-// Search Open Automation Failure Tickets using updated Jira Search API
+// Robust JQL Search for Open Automation Failure Tickets
 async function searchOpenFailureTickets() {
-  const jql = `project = "${JIRA_PROJECT_KEY}" AND statusCategory != Done AND summary ~ "[DEV-FAIL-"`;
+  const jql = `project = "${JIRA_PROJECT_KEY}" AND statusCategory != Done AND summary ~ "Automation Review Build Test Failure"`;
   try {
     const result = await jiraApiRequest('/rest/api/3/search/jql', 'POST', { jql });
     return result.issues || [];
@@ -278,7 +277,7 @@ async function handlePipelineFailure(shortCommit) {
   }
 
   const failureDetailsText = failures.slice(0, 15).join('\n\n');
-  const summaryText = `[Automation Review] Build/Test Failure on develop (${shortCommit})`;
+  const summaryText = `[Automation Review] Build/Test Failure on develop`;
 
   // Request AI Diagnosis
   const aiDiagnosis = await getGeminiAiAnalysis(failureDetailsText);
@@ -379,7 +378,7 @@ async function handlePipelineFailure(shortCommit) {
     const issueBody = {
       fields: {
         project: { key: JIRA_PROJECT_KEY },
-        summary: `${summaryText} ${FINGERPRINT_TAG}`,
+        summary: summaryText,
         issuetype: { name: 'Bug' },
         ...(assigneeAccountId && { assignee: { accountId: assigneeAccountId } }),
         description: { type: 'doc', version: 1, content: descriptionNodes }

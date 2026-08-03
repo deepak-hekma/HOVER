@@ -1,8 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  turbopack: {
-    root: "/Users/deepak/projects/HOVER",
-  },
-};
+const nextConfig = {};
 
 export default nextConfig;
