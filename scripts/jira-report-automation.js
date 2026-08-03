@@ -85,7 +85,7 @@ ${errorLog.substring(0, 2500)}`;
     contents: [{ parts: [{ text: prompt }] }]
   });
 
-  const url = new URL(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`);
+  const url = new URL(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`);
   const options = {
     method: 'POST',
     headers: {
@@ -105,14 +105,19 @@ ${errorLog.substring(0, 2500)}`;
             console.log('[AI] Received AI diagnosis successfully.');
             resolve(cleanAndSanitizeText(aiResponse));
           } else {
+            console.warn('[AI WARN] Gemini response did not contain content:', data);
             resolve(null);
           }
         } catch (e) {
+          console.warn('[AI WARN] Failed to parse Gemini response:', e.message);
           resolve(null);
         }
       });
     });
-    req.on('error', () => resolve(null));
+    req.on('error', (err) => {
+      console.warn('[AI WARN] Gemini HTTPS request error:', err.message);
+      resolve(null);
+    });
     req.write(bodyData);
     req.end();
   });

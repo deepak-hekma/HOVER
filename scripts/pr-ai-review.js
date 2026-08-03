@@ -132,7 +132,7 @@ ${diffText.substring(0, 8000)}`;
     contents: [{ parts: [{ text: prompt }] }]
   };
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
   
   try {
     const response = await httpsRequest(endpoint, { method: 'POST' }, bodyData);
