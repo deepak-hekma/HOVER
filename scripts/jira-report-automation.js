@@ -150,15 +150,35 @@ async function getActiveSprintId() {
   return null;
 }
 
-// Search Open Automation Failure Tickets for Deduplication or Auto-Resolution
+// Move issue to active sprint via Agile API (bypasses screen custom field restrictions)
+async function moveIssueToSprint(issueKey, sprintId) {
+  if (!issueKey || !sprintId) return;
+  try {
+    await jiraApiRequest(`/rest/agile/1.0/sprint/${sprintId}/issue`, 'POST', {
+      issues: [issueKey]
+    });
+    console.log(`[JIRA] Successfully assigned ${issueKey} to Active Sprint ID ${sprintId}`);
+  } catch (err) {
+    console.warn(`[WARN] Could not move ${issueKey} to sprint:`, err.message);
+  }
+}
+
+// Search Open Automation Failure Tickets using updated Jira Search API
 async function searchOpenFailureTickets() {
   const jql = `project = "${JIRA_PROJECT_KEY}" AND statusCategory != Done AND summary ~ "[DEV-FAIL-"`;
   try {
-    const result = await jiraApiRequest(`/rest/api/3/search?jql=${encodeURIComponent(jql)}`);
+    // Try POST /rest/api/3/search/jql (New Atlassian API)
+    const result = await jiraApiRequest('/rest/api/3/search/jql', 'POST', { jql });
     return result.issues || [];
   } catch (err) {
-    console.warn('[WARN] Search JQL error:', err.message);
-    return [];
+    try {
+      // Fallback: POST /rest/api/3/search
+      const result = await jiraApiRequest('/rest/api/3/search', 'POST', { jql });
+      return result.issues || [];
+    } catch (err2) {
+      console.warn('[WARN] Search JQL error:', err2.message);
+      return [];
+    }
   }
 }
 
@@ -175,7 +195,6 @@ async function handlePipelineSuccess(shortCommit) {
   for (const ticket of openTickets) {
     console.log(`[AUTO-RESOLVE] Resolving ticket ${ticket.key}...`);
 
-    // 1. Get available transitions
     try {
       const transitionsRes = await jiraApiRequest(`/rest/api/3/issue/${ticket.key}/transitions`);
       const doneTransition = transitionsRes.transitions?.find(t => 
@@ -191,7 +210,6 @@ async function handlePipelineSuccess(shortCommit) {
         console.log(`[AUTO-RESOLVE] Transitioned ${ticket.key} to status '${doneTransition.name}'`);
       }
 
-      // 2. Add Resolution Comment
       const commentBody = {
         body: {
           type: 'doc',
@@ -301,6 +319,10 @@ async function handlePipelineFailure(shortCommit) {
       body: { type: 'doc', version: 1, content: contentNodes }
     });
     console.log(`[JIRA] Updated ticket ${existingTicket.key} with failure details & AI analysis.`);
+
+    if (activeSprintId) {
+      await moveIssueToSprint(existingTicket.key, activeSprintId);
+    }
   } else {
     console.log('[JIRA] Creating new Jira Issue...');
     const descriptionNodes = [
@@ -356,13 +378,16 @@ async function handlePipelineFailure(shortCommit) {
         summary: `${summaryText} ${fingerprint}`,
         issuetype: { name: 'Bug' },
         ...(assigneeAccountId && { assignee: { accountId: assigneeAccountId } }),
-        ...(activeSprintId && { customfield_10020: activeSprintId }),
         description: { type: 'doc', version: 1, content: descriptionNodes }
       }
     };
 
     const created = await jiraApiRequest('/rest/api/3/issue', 'POST', issueBody);
     console.log(`[JIRA] Successfully created ticket: ${created.key} (URL: ${JIRA_BASE_URL}/browse/${created.key})`);
+
+    if (activeSprintId && created.key) {
+      await moveIssueToSprint(created.key, activeSprintId);
+    }
   }
 }
 

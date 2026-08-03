@@ -95,6 +95,20 @@ async function getActiveSprintId() {
   return null;
 }
 
+// Move issue to active sprint via Agile API
+async function moveIssueToSprint(issueKey, sprintId) {
+  if (!issueKey || !sprintId) return;
+  try {
+    await httpsRequest(`${JIRA_BASE_URL}/rest/agile/1.0/sprint/${sprintId}/issue`, {
+      method: 'POST',
+      headers: { 'Authorization': authHeaderJira }
+    }, { issues: [issueKey] });
+    console.log(`[JIRA] Assigned ${issueKey} to Active Sprint ID ${sprintId}`);
+  } catch (err) {
+    console.warn(`[WARN] Could not move ${issueKey} to sprint:`, err.message);
+  }
+}
+
 // Generate PR Code Review using Gemini API ($0 Free Tier)
 async function generateAiReview(diffText) {
   console.log('[AI] Generating AI Code Review via Gemini API...');
@@ -228,7 +242,6 @@ async function createJiraTicketForPr(reviewContent) {
       project: { key: JIRA_PROJECT_KEY },
       summary: `[PR Review #${PR_NUMBER}] ${PR_TITLE}`,
       issuetype: { name: 'Task' },
-      ...(activeSprintId && { customfield_10020: activeSprintId }),
       description: {
         type: 'doc',
         version: 1,
@@ -262,6 +275,10 @@ async function createJiraTicketForPr(reviewContent) {
       headers: { 'Authorization': authHeaderJira }
     }, issueBody);
     console.log(`[JIRA] Created PR Review Ticket: ${created.key}`);
+
+    if (activeSprintId && created.key) {
+      await moveIssueToSprint(created.key, activeSprintId);
+    }
   } catch (err) {
     console.error('[ERROR] Failed to create Jira ticket for PR:', err.message);
   }
