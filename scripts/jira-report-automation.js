@@ -22,6 +22,7 @@ if (!JIRA_BASE_URL || !JIRA_USER_EMAIL || !JIRA_API_TOKEN || !JIRA_PROJECT_KEY) 
 }
 
 const authHeader = 'Basic ' + Buffer.from(`${JIRA_USER_EMAIL}:${JIRA_API_TOKEN}`).toString('base64');
+const FINGERPRINT_TAG = '[DEV-FAIL-PIPELINE]';
 
 // Utility to clean ANSI color codes & redact sensitive tokens
 function cleanAndSanitizeText(text) {
@@ -277,16 +278,15 @@ async function handlePipelineFailure(shortCommit) {
   }
 
   const failureDetailsText = failures.slice(0, 15).join('\n\n');
-  const fingerprint = `[DEV-FAIL-${shortCommit}]`;
   const summaryText = `[Automation Review] Build/Test Failure on develop (${shortCommit})`;
 
-  // Request AI Diagnosis with fallback models
+  // Request AI Diagnosis
   const aiDiagnosis = await getGeminiAiAnalysis(failureDetailsText);
 
   const assigneeAccountId = await getJiraAccountId(COMMIT_AUTHOR_EMAIL);
   const activeSprintId = await getActiveSprintId();
 
-  // Search existing open ticket
+  // Search existing open ticket (deduplication)
   const openTickets = await searchOpenFailureTickets();
   const existingTicket = openTickets.length > 0 ? openTickets[0] : null;
 
@@ -379,7 +379,7 @@ async function handlePipelineFailure(shortCommit) {
     const issueBody = {
       fields: {
         project: { key: JIRA_PROJECT_KEY },
-        summary: `${summaryText} ${fingerprint}`,
+        summary: `${summaryText} ${FINGERPRINT_TAG}`,
         issuetype: { name: 'Bug' },
         ...(assigneeAccountId && { assignee: { accountId: assigneeAccountId } }),
         description: { type: 'doc', version: 1, content: descriptionNodes }
